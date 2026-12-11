@@ -63,6 +63,7 @@ export default (on, config) => {
           .end();
       };
 
+      console.log(`HBTRACE ${new Date().toISOString()} start n=${agents.length} ids=${agents.map((a) => a.slice(0, 8))}`);
       agents.forEach((agentId) => {
         heartbeat(agentId);
         clearInterval(heartbeatsIntervals[agentId]);
@@ -78,6 +79,7 @@ export default (on, config) => {
       const agentIds = agents.length
         ? agents
         : Object.keys(heartbeatsIntervals);
+      console.log(`HBTRACE ${new Date().toISOString()} stop requested=${agents.length} stopping=${agentIds.length} ids=${agentIds.map((a) => a.slice(0, 8))}`);
       agentIds.forEach((agentId) => {
         clearInterval(heartbeatsIntervals[agentId]);
         delete heartbeatsIntervals[agentId];
