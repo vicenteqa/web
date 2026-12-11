@@ -134,6 +134,8 @@ context('Databases Overview', () => {
 
   describe('Stale data', () => {
     before(() => {
+      databasesOverviewPage.stopAgentsHeartbeat();
+      databasesOverviewPage.waitForHeartbeatsExpired();
       databasesOverviewPage.startAllDatabasesAgentsHeartbeat();
       databasesOverviewPage.visit();
       databasesOverviewPage.expandHddDatabaseRow();
