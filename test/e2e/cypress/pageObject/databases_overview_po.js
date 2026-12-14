@@ -246,6 +246,24 @@ const apiGetDatabases = () =>
     });
   });
 
+export const traceDatabases = (label) =>
+  apiGetDatabases().then(({ body }) =>
+    cy.task(
+      'hbTrace',
+      `${label} ${JSON.stringify(
+        body.map((d) => ({
+          sid: d.sid,
+          stale_at: d.stale_at,
+          instances: d.database_instances.map((i) => [
+            i.host_id.slice(0, 8),
+            i.instance_number,
+            i.stale_at,
+          ]),
+        }))
+      )}`
+    )
+  );
+
 const apiGetDatabaseAgentIds = () =>
   apiGetDatabases().then(({ body }) => [
     ...new Set(

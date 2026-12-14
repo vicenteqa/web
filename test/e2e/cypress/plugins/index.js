@@ -46,6 +46,10 @@ export default (on, config) => {
       return searchEmailInMailpit(subject, options);
     },
     deleteAllEmailsFromMailpit,
+    hbTrace(msg) {
+      console.log(`HBTRACE ${new Date().toISOString()} ${msg}`);
+      return null;
+    },
     startAgentHeartbeat({ agents, apiKey }) {
       const url = new URL(config.baseUrl);
       const isHttps = url.protocol === 'https:';

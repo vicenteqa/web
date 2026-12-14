@@ -139,6 +139,7 @@ context('Databases Overview', () => {
       databasesOverviewPage.startAllDatabasesAgentsHeartbeat();
       databasesOverviewPage.visit();
       databasesOverviewPage.expandHddDatabaseRow();
+      databasesOverviewPage.traceDatabases('before-hook');
     });
 
     after(() => databasesOverviewPage.stopAgentsHeartbeat());
@@ -150,8 +151,10 @@ context('Databases Overview', () => {
     });
 
     it('should mark database data as sync when the agent starts reporting data again', () => {
+      databasesOverviewPage.traceDatabases('test2-start');
       databasesOverviewPage.startHddDatabaseAgentHeartbeat();
       databasesOverviewPage.markHddDatabaseAsPresent();
+      databasesOverviewPage.traceDatabases('test2-after-present');
       databasesOverviewPage.hddDatabaseDataIsMarkedInSync();
       databasesOverviewPage.hddDatabaseInstanceRowIsMarkedInSync();
     });
